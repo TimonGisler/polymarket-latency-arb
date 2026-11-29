@@ -463,3 +463,8 @@ docstring, fixed before the first run; the 1 bp rows were added after day 1) on 
 - Third day (11-26) stopped unfinished to free CPU on the shared server; results in `out/maker_replay.json`.
 - Found: the market metadata has the crypto taker fee at 0.05 since 2026-11-21 00:00 UTC (0.07 before). The taker
   verdict used 0.07 for 11-21; 2c less fee at p≈0.5 is ~+1% ROI, which doesn't change it (real fills were the problem).
+
+## 2026-11-29 (owner session): archived
+**The owner decided to stop.** Recorder stopped (`docker compose stop recorder`), the trader was already stopped (11-22),
+scheduled task "Latency-arb nightly" disabled. The dashboard stays up (read-only). $6.08 stays on the test wallet; the
+4.4 GB recording in `data/` stays until the owner says to delete it. Disk 12 GB free.

@@ -7,7 +7,13 @@ Split out of `polymarket-bot` (folder `parked/research/crypto_updown`, phase 1, 
 Nothing here depends on that repo.
 
 ## Where it stands
-Updated 2026-11-29 (maker check). History: [docs/LOG.md](docs/LOG.md).
+Updated 2026-11-29. History: [docs/LOG.md](docs/LOG.md).
+
+**ARCHIVED 2026-11-29 by the owner's decision.** Neither the taker version (verdict 11-22) nor the maker version (below)
+makes money from this server. Stopped: recorder (`docker compose stop recorder`), trader (since 11-22); the scheduled
+task "Latency-arb nightly" is disabled (not deleted). Still up: the read-only dashboard (tiny). Left for the owner: $6.08
+on the test wallet; the 4.4 GB recording in `data/` (delete it if the LP recorder needs the disk). To restart anything,
+read this file first; nothing here should run unattended any more.
 
 **MAKER CHECK 2026-11-29 (owner's option 2): also no.** A maker replay on 2 recorded days (11-17, 11-22;
 [maker_replay.py](research/crypto_updown/maker_replay.py)): rest 10-share bids at the touch on Up and Down, pull them when
@@ -118,8 +124,7 @@ extra rows.
 | Scheduled tasks "Latency-arb nightly" (00:17 Zurich) and "Latency-arb verdict" (Sun 11-22 08:30 Zurich), both Opus | Run the plan | [docs/AUTOPILOT.md](docs/AUTOPILOT.md) |
 
 ## Needs the owner
-- **2026-11-29: the owner chose option (2), the maker version; the replay says no (top of "Where it stands").** What's left to
-  decide: stop the recorder and the nightly task (recommended) or name another idea.
+- Project archived 2026-11-29. Only open: move the $6.08 off the test wallet if you want it; delete `data/` (4.4 GB) when you like.
   $6.08 stays on the test wallet until you move it.
 - The wallet (2026-11-15): key in `/root/polymarket-latency-arb/.env.wallet` (`PK=...`,
   root-only, gitignored), $30 put into its Polymarket proxy `0xF82E76a7fDa4Df8ED7D88545B3180B7C20FE45C0`
