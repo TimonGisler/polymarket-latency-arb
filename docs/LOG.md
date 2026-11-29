@@ -436,3 +436,12 @@ At 1000 ms (about what our real orders take) −0.3%, p ≈ 0.63. Real orders: 2
   "no price for 30 s" reconnects in 24 h, harmless). Trader stopped since the verdict (11-22 07:32). No real orders, wallet cash
   stays $6.08. Disk 12.7 GB free.
 - No replay and no push to the phone: health only until the owner decides.
+
+## 2026-11-29 (owner session)
+**The owner chose option (2): test the speed edge as a maker.** Order of work: (a) latency probe: post-only 5-share
+bids far below the market (no fill possible), cancel them, measure place ack, cancel ack and when the book websocket
+shows them gone; (b) offline maker replay on the ~14 recorded days (quote at the touch, pull on a Binance move after the
+measured cancel delay, fill only on prints that trade through our price, queued behind all displayed size; settings fixed
+before running); (c) real maker orders only with a new loss cap from the owner. (a) waits for the owner's OK to use the
+$6.08 test wallet. Phase-1 #31 (plain quoting, no Binance pull) lost about 2c/share, so the bar is that pulling removes
+most of that adverse markout.

@@ -108,8 +108,10 @@ extra rows.
 | Scheduled tasks "Latency-arb nightly" (00:17 Zurich) and "Latency-arb verdict" (Sun 11-22 08:30 Zurich), both Opus | Run the plan | [docs/AUTOPILOT.md](docs/AUTOPILOT.md) |
 
 ## Needs the owner
-- **The verdict (2026-11-22): choose an option at the top of "Where it stands"** (recommended: stop the recorder and the
-  nightly task). $6.08 stays on the test wallet until you move it.
+- **2026-11-29: the owner chose option (2), the maker version.** Plan: (a) measure order/cancel latency with post-only
+  orders far from the price (cannot fill), (b) maker replay on the recorded days with that delay, (c) only then real
+  maker orders, which need a new loss cap from the owner. Waiting for the owner's OK to run (a) on the $6.08 wallet.
+  $6.08 stays on the test wallet until you move it.
 - The wallet (2026-11-15): key in `/root/polymarket-latency-arb/.env.wallet` (`PK=...`,
   root-only, gitignored), $30 put into its Polymarket proxy `0xF82E76a7fDa4Df8ED7D88545B3180B7C20FE45C0`
   (`signature_type=1`); the trader spends it since 2026-11-18 (cash and loss on the dashboard). The redeem key it
