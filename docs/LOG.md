@@ -445,3 +445,21 @@ measured cancel delay, fill only on prints that trade through our price, queued 
 before running); (c) real maker orders only with a new loss cap from the owner. (a) waits for the owner's OK to use the
 $6.08 test wallet. Phase-1 #31 (plain quoting, no Binance pull) lost about 2c/share, so the bar is that pulling removes
 most of that adverse markout.
+
+## 2026-11-29 (owner session, later): maker replay
+**The maker version loses at every cancel speed, so it's a no without spending money.** `maker_replay.py` (settings in its
+docstring, fixed before the first run; the 1 bp rows were added after day 1) on 11-17 and 11-22, ¢ per filled share, no rebate:
+
+| cancel/place delay | 50 ms | 100 | 200 | 350 | 600 | 1000 | 200, no pull | 50, pull 1 bp |
+|---|---|---|---|---|---|---|---|---|
+| 11-17 | −1.12 | −1.31 | −1.60 | −1.90 | −2.21 | −2.45 | −1.77 | −1.00 |
+| 11-22 | −0.92 | −1.14 | −1.49 | −1.89 | −2.19 | −2.46 | −1.85 | (not run) |
+| both, ROI [95% CI] | −2.0% [−2.2, −1.9] | −2.5% | −3.1% | −3.8% | −4.4% | −4.9% | −3.6% | −2.0% |
+
+- ~400k shares a day fill in the model, so the numbers are not noise. The rebate (100% of the pro-rata pool, optimistic)
+  adds +0.24c. Extrapolated to 0 ms it is still about −0.7c: the flow that hits resting quotes at the touch is informed
+  beyond what a 1-s Binance move shows. The queue model counts others' cancels as ahead of us, so it's slightly optimistic.
+- The speed check with real orders (step a) is no longer needed: no cancel speed would make this pay. The wallet was not used.
+- Third day (11-26) stopped unfinished to free CPU on the shared server; results in `out/maker_replay.json`.
+- Found: the market metadata has the crypto taker fee at 0.05 since 2026-11-21 00:00 UTC (0.07 before). The taker
+  verdict used 0.07 for 11-21; 2c less fee at p≈0.5 is ~+1% ROI, which doesn't change it (real fills were the problem).

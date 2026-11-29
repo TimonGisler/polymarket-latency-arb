@@ -7,7 +7,17 @@ Split out of `polymarket-bot` (folder `parked/research/crypto_updown`, phase 1, 
 Nothing here depends on that repo.
 
 ## Where it stands
-Updated 2026-11-22 (verdict). History: [docs/LOG.md](docs/LOG.md).
+Updated 2026-11-29 (maker check). History: [docs/LOG.md](docs/LOG.md).
+
+**MAKER CHECK 2026-11-29 (owner's option 2): also no.** A maker replay on 2 recorded days (11-17, 11-22;
+[maker_replay.py](research/crypto_updown/maker_replay.py)): rest 10-share bids at the touch on Up and Down, pull them when
+Binance moves >= 2 bp in 1 s. **It loses at every cancel speed: −1.0c per share (ROI −2.0%) even if every action takes
+only 50 ms, −1.5c at 200 ms, −2.5c at 1000 ms**; the maker rebate adds only +0.2c. Both days agree to 0.2c. Without the
+pull it is −1.8c (phase 1's #31 found about −2c), and pulling already at 1 bp changes nothing. So even instant cancels
+would leave about −0.7c of adverse selection that Binance moves don't explain. No wallet was used. Recommendation stands:
+stop and archive. Also found: the crypto taker fee in the market data is **0.05 since 2026-11-21** (0.07 before); that
+doesn't rescue the taker version, whose problem is the fill rate.
+
 
 **VERDICT 2026-11-22: STOP.** The verdict rule says stop if real fills are clearly worse than the replay, and they are.
 - **Replay, the fixed test, 7 days (11-15 18:22 → 11-21 end, 150 h): +3.0% ROI on cost, 95% CI [+1.4, +4.6]%,
@@ -108,9 +118,8 @@ extra rows.
 | Scheduled tasks "Latency-arb nightly" (00:17 Zurich) and "Latency-arb verdict" (Sun 11-22 08:30 Zurich), both Opus | Run the plan | [docs/AUTOPILOT.md](docs/AUTOPILOT.md) |
 
 ## Needs the owner
-- **2026-11-29: the owner chose option (2), the maker version.** Plan: (a) measure order/cancel latency with post-only
-  orders far from the price (cannot fill), (b) maker replay on the recorded days with that delay, (c) only then real
-  maker orders, which need a new loss cap from the owner. Waiting for the owner's OK to run (a) on the $6.08 wallet.
+- **2026-11-29: the owner chose option (2), the maker version; the replay says no (top of "Where it stands").** What's left to
+  decide: stop the recorder and the nightly task (recommended) or name another idea.
   $6.08 stays on the test wallet until you move it.
 - The wallet (2026-11-15): key in `/root/polymarket-latency-arb/.env.wallet` (`PK=...`,
   root-only, gitignored), $30 put into its Polymarket proxy `0xF82E76a7fDa4Df8ED7D88545B3180B7C20FE45C0`
